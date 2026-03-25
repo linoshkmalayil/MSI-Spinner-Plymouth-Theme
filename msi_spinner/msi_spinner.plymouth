@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=msi_spinner
+Description=display a MSI Logo Spinner
+Comment=created By Linosh K M
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/msi_spinner
+ScriptFile=/usr/share/plymouth/themes/msi_spinner/msi_spinner.script
