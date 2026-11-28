@@ -24,24 +24,24 @@ bullet.image = Image.Text("*", 1, 1, 1);
 state.status = "play";
 state.time = 0.0;
 
-//--------------------------------- Refresh (Logo animation) --------------------------
+//--------------------------------- Refresh (Spinner animation) --------------------------
+spinner_image = Image("spinner/spinner.png");
 
-# cycle through all images
-for (i = 0; i < 60; i++)
-  flyingman_image[i] = Image("progress-" + i + ".png");
-flyingman_sprite = Sprite();
+spinner_sprite = Sprite();
 
 # set image position
-flyingman_sprite.SetX(Window.GetX() + (Window.GetWidth(0) / 2 - flyingman_image[0].GetWidth() / 2)); # Place images in the center
-flyingman_sprite.SetY(Window.GetY() + (Window.GetHeight(0) / 2 - flyingman_image[0].GetHeight() / 2));
+spinner_sprite.SetX(Window.GetX() + (Window.GetWidth(0) / 2 - spinner_image.GetWidth() / 2)); # Place images in the 2/3 center
+spinner_sprite.SetY(Window.GetY() + (Window.GetHeight(0) * 3 / 4 - spinner_image.GetHeight() / 2));
 
-progress = 0;
+angle = 0;
+delta = Math.Pi / 60;
 
 fun refresh_callback ()
-  {
-    flyingman_sprite.SetImage(flyingman_image[Math.Int(progress / 2) % 60]);
-    progress++;
-  }
+{
+    rotated_spinner = spinner_image.Rotate(angle);
+    spinner_sprite.SetImage(rotated_spinner);
+    angle += delta;
+}
 
 Plymouth.SetRefreshFunction (refresh_callback);
 
@@ -105,9 +105,18 @@ fun MessageCallback(text) {
 }
 Plymouth.SetMessageFunction(MessageCallback);
 
+//--------------------------------------- OEM Logo ------------------------------
+# display OEM Logo
+oem_image = Image("oem_logo/msi_logo.png"); # MSI Logo
+oem_sprite = Sprite();
+
+oem_sprite.SetImage(oem_image);
+oem_sprite.SetX(Window.GetX() + (Window.GetWidth() / 2 - oem_image.GetWidth() / 2)); # center the image horizontally
+oem_sprite.SetY(Window.GetHeight() / 2 - oem_image.GetHeight()); # display just above the bottom of the screen
+
 //--------------------------------------- Distro Logo ------------------------------
 # display Distro Logo
-distro_image = Image("archlinux.png"); # change filename accordingly
+distro_image = Image("watermark/watermark.png");
 distro_sprite = Sprite();
 
 distro_sprite.SetImage(distro_image);

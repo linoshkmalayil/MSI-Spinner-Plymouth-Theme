@@ -5,5 +5,5 @@ Comment=created By Linosh K M
 ModuleName=script
 
 [script]
-ImageDir=/usr/share/plymouth/themes/msi_spinner
+ImageDir=/usr/share/plymouth/themes/msi_spinner/
 ScriptFile=/usr/share/plymouth/themes/msi_spinner/msi_spinner.script
